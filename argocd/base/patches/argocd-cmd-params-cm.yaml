@@ -3,8 +3,6 @@ kind: ConfigMap
 metadata:
   name: argocd-cmd-params-cm
 data:
-  server.insecure: "true"
-
   ### Resource consumption reduction. See https://argo-cd.readthedocs.io/en/release-3.0/operator-manual/argocd-cmd-params-cm-yaml/
   
   ## Controller Properties

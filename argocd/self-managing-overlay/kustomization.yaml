@@ -5,6 +5,6 @@ kind: Kustomization
 namespace: argocd
 resources:
   - ../base
-  - ingress.yaml
+  - certificate.yaml
   - externalsecret_auth0.yaml
   - externalsecret_repositories.yaml

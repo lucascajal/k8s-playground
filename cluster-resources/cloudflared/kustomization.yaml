@@ -17,7 +17,6 @@ configMapGenerator:
   - config.yaml
 
 generatorOptions: # see https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/#generatoroptions
-  disableNameSuffixHash: true # disable hash suffix
   labels:
     type: generated
   annotations:

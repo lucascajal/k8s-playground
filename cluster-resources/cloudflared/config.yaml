@@ -30,6 +30,11 @@ ingress:
     originRequest:
       noTLSVerify: true
 
+  - hostname: argocd.lucascajal.com
+    service: https://argocd-server.argocd.svc:443
+    originRequest:
+      originServerName: argocd.lucascajal.com
+
   - hostname: traefik.lucascajal.com
     service: http://traefik.traefik
 
