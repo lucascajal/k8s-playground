@@ -21,7 +21,7 @@ spec:
       sources:
       - chart: vpa
         repoURL: https://charts.fairwinds.com/stable
-        targetRevision: "5.2.2"
+        targetRevision: "5.2.3"
         helm:
           releaseName: my-vpa
           values: |
