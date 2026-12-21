@@ -21,12 +21,9 @@ on:
   push:
     branches: [main]
     paths: [renovate.json, .github/workflows/renovate.yml] # Re-run immediately when config changes
-  pull_request_target:
-    types: [closed]
 
 jobs:
   renovate:
-    if: github.event_name != 'pull_request' || (github.event.pull_request.merged == true && startsWith(github.event.pull_request.head.ref, 'renovate/'))
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
