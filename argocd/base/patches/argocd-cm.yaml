@@ -20,3 +20,4 @@ data:
     # not strictly necessary - but good practice:
     - 'http://lucascajal.com/groups'
   kustomize.buildOptions: --enable-helm
+  resource.manifest.compression.enabled: "true" # Resource manifest compression, trades memory for CPU
