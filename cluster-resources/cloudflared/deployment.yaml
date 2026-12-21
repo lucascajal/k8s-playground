@@ -19,6 +19,7 @@ spec:
         # minDomains: <integer> # optional
         topologyKey: "kubernetes.io/hostname"
         whenUnsatisfiable: DoNotSchedule # ScheduleAnyway
+        nodeTaintsPolicy: Honor
         labelSelector:
           matchLabels:
             app: cloudflared
