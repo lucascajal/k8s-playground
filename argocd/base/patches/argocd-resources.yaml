@@ -7,6 +7,21 @@ spec:
     spec:
       containers:
         - name: argocd-application-controller
+          env:
+            # Bound queue churn on the shared control-plane node.
+            - name: WORKQUEUE_BUCKET_QPS
+              value: "2"
+            - name: WORKQUEUE_BUCKET_SIZE
+              value: "4"
+            # Per-app backoff: 1s to 60s, resetting after 5m without requeueing.
+            - name: WORKQUEUE_FAILURE_COOLDOWN_NS
+              value: "300000000000"
+            - name: WORKQUEUE_BASE_DELAY_NS
+              value: "1000000000"
+            - name: WORKQUEUE_MAX_DELAY_NS
+              value: "60000000000"
+            - name: WORKQUEUE_BACKOFF_FACTOR
+              value: "2"
           resources:
             requests:
               cpu: 650m
