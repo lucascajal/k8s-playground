@@ -29,5 +29,6 @@ spec:
         kind: "Lease"
   sourceRepos:
     - https://github.com/lucascajal/k8s-playground.git
+    - https://github.com/lucascajal/newsreaders.git
     - https://github.com/lucascajal/surf-alert.git
     - https://github.com/lucascajal/raspotify-docker.git

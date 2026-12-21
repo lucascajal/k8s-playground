@@ -19,8 +19,8 @@ spec:
         namespace: newsreaders
       project: personal
       source:
-        path: apps/newsreaders/base
-        repoURL: https://github.com/lucascajal/k8s-playground.git
+        path: k8s
+        repoURL: https://github.com/lucascajal/newsreaders.git
         targetRevision: HEAD
       syncPolicy:
         automated:
