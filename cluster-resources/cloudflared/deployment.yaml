@@ -71,6 +71,9 @@ spec:
         - name: config
           mountPath: /etc/cloudflared/config
           readOnly: true
+        - name: kubernetes-ca
+          mountPath: /etc/cloudflared/kubernetes-ca
+          readOnly: true
         # Each tunnel has an associated "credentials file" which authorizes machines
         # to run the tunnel. cloudflared will read this file from its local filesystem,
         # and it'll be stored in a k8s secret.
@@ -78,6 +81,12 @@ spec:
           mountPath: /etc/cloudflared/creds
           readOnly: true
       volumes:
+      - name: kubernetes-ca
+        configMap:
+          name: kube-root-ca.crt
+          items:
+          - key: ca.crt
+            path: ca.crt
       - name: creds
         secret:
           # By default, the credentials file will be created under ~/.cloudflared/<tunnel ID>.json

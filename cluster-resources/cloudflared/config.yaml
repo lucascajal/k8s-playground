@@ -28,7 +28,7 @@ ingress:
   - hostname: k8s-api.lucascajal.com
     service: https://kubernetes.default.svc
     originRequest:
-      noTLSVerify: true
+      caPool: /etc/cloudflared/kubernetes-ca/ca.crt
 
   - hostname: argocd.lucascajal.com
     service: https://argocd-server.argocd.svc:443
