@@ -26,6 +26,9 @@ The setup is heavily inspired by the [ArgoCD Self-Managed Example](https://githu
 
 ![Network topology](doc/network-topology.png)
 
+Cloudflared bypasses ingress for the Kubernetes API and ArgoCD, using verified
+HTTPS to keep critical access simpler and more reliable.
+
 ## Requirements
 
 ### CLI tools
@@ -105,6 +108,15 @@ Then run the printed command on the agent node.
 > ```
 >
 > Workloads that can run on that node need to add the corresponding toleration. See the Helm values under `cluster-resources/` for examples.
+
+### ArgoCD access
+
+```bash
+argocd login argocd.lucascajal.com --sso --grpc-web --skip-test-tls
+```
+
+`--skip-test-tls` skips the CLI's native-gRPC probe; HTTPS and certificate
+verification remain enabled.
 
 ### kube-system resource defaults and visibility
 
