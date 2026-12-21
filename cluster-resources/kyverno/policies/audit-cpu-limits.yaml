@@ -1,38 +1,29 @@
 ---
-apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
 metadata:
   name: audit-container-cpu-limits
-  annotations:
-    pod-policies.kyverno.io/autogen-controllers: none
 spec:
-  validationFailureAction: Audit
-  emitWarning: true
-  background: true
-  rules:
-    - name: check-cpu-limits
-      match:
-        any:
-          - resources:
-              kinds:
-                - Pod
-      exclude:
-        any:
-          - resources:
-              namespaces:
-                - kube-system
-                - kyverno
-                - kube-public
-                - kube-node-lease
-      validate:
-        message: CPU limits are missing from one or more containers or init containers; this is an audit warning and does not block the Pod.
-        pattern:
-          spec:
-            containers:
-              - resources:
-                  limits:
-                    cpu: "?*"
-            =(initContainers):
-              - resources:
-                  limits:
-                    cpu: "?*"
+  validationActions: [Audit, Warn]
+  autogen:
+    podControllers:
+      controllers: []
+  evaluation:
+    background:
+      enabled: true
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [pods]
+  matchConditions:
+    - name: exclude-system-namespaces
+      expression: >-
+        !(object.metadata.namespace in ['kube-system', 'kyverno', 'kube-public', 'kube-node-lease'])
+  validations:
+    - expression: >-
+        (object.spec.containers + object.spec.?initContainers.orValue([])).all(container,
+          container.?resources.?limits[?'cpu'].orValue('') != ''
+        )
+      message: CPU limits are missing from one or more containers or init containers; this is an audit warning and does not block the Pod.

@@ -1,0 +1,30 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: generate-vpa-for-workloads
+policies:
+  - ../../policies/generate-vpa.yaml
+resources:
+  - workloads.yaml
+results:
+  - policy: generate-vpa-for-workloads
+    isGeneratingPolicy: true
+    resources:
+      - web
+    kind: Deployment
+    generatedResource: web-vpa.yaml
+    result: pass
+  - policy: generate-vpa-for-workloads
+    isGeneratingPolicy: true
+    resources:
+      - database
+    kind: StatefulSet
+    generatedResource: database-vpa.yaml
+    result: pass
+  - policy: generate-vpa-for-workloads
+    isGeneratingPolicy: true
+    resources:
+      - agent
+    kind: DaemonSet
+    generatedResource: agent-vpa.yaml
+    result: pass

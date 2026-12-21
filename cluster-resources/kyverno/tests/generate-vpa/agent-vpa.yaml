@@ -1,0 +1,19 @@
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: agent-vpa
+  namespace: kyverno
+  ownerReferences:
+    - apiVersion: apps/v1
+      kind: DaemonSet
+      name: agent
+      uid: 00000000-0000-0000-0000-000000000003
+      controller: false
+      blockOwnerDeletion: false
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: DaemonSet
+    name: agent
+  updatePolicy:
+    updateMode: "Off"
