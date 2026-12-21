@@ -127,3 +127,59 @@ spec:
     - name: container-0
       image: busybox:1.37
       resources: {}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: configured-without-init
+  namespace: default
+spec:
+  containers:
+    - name: main
+      image: busybox:1.37
+      resources:
+        requests:
+          cpu: 25m
+          memory: 32Mi
+        limits:
+          memory: 128Mi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: absent-resources
+  namespace: default
+spec:
+  containers:
+    - name: main
+      image: busybox:1.37
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: excluded-kyverno-pod
+  namespace: kyverno
+spec:
+  containers:
+    - name: main
+      image: busybox:1.37
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: excluded-kube-public-pod
+  namespace: kube-public
+spec:
+  containers:
+    - name: main
+      image: busybox:1.37
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: excluded-kube-node-lease-pod
+  namespace: kube-node-lease
+spec:
+  containers:
+    - name: main
+      image: busybox:1.37

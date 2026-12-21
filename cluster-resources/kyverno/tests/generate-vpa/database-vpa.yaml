@@ -1,0 +1,19 @@
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: database-vpa
+  namespace: kube-system
+  ownerReferences:
+    - apiVersion: apps/v1
+      kind: StatefulSet
+      name: database
+      uid: 00000000-0000-0000-0000-000000000002
+      controller: false
+      blockOwnerDeletion: false
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: StatefulSet
+    name: database
+  updatePolicy:
+    updateMode: "Off"
