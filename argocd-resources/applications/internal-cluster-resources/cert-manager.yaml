@@ -54,6 +54,14 @@ spec:
                     cpu: 40m
                     memory: 80Mi
 
+              startupapicheck:
+                resources:
+                  requests:
+                    cpu: 10m
+                    memory: 32Mi
+                  limits:
+                    memory: 64Mi
+
         - path: cluster-resources/cert-manager
           repoURL: https://github.com/lucascajal/k8s-playground.git
           targetRevision: HEAD
